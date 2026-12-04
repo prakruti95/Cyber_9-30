@@ -1,0 +1,13 @@
+commands:
+
+1)mkdir MyFolder
+
+2)Hide and Unhide
+attrib +r +s +h MyFolder
+attrib -h -s -r MyFolder
+
+3)Delete Permission
+icacls "MyFolder" /deny "%USERNAME%":(D,DC)
+icacls "MyFolder" /remove:d "%USERNAME%"
+
+
