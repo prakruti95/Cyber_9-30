@@ -1,0 +1,368 @@
+Section 1: Useful Keyboard Shortcuts
+
+| Shortcut            | Function                    |
+| ------------------- | --------------------------- |
+| Windows + E         | Open File Explorer          |
+| Windows + R         | Open Run Dialog Box         |
+| Windows + D         | Show Desktop                |
+| Windows + L         | Lock Computer               |
+| Windows + Tab       | Task View                   |
+| Alt + Tab           | Switch Between Applications |
+| Ctrl + Shift + Esc  | Open Task Manager Directly  |
+| Ctrl + A            | Select All                  |
+| Ctrl + C            | Copy                        |
+| Ctrl + V            | Paste                       |
+| Ctrl + X            | Cut                         |
+| Ctrl + Z            | Undo                        |
+| Ctrl + Y            | Redo                        |
+| F2                  | Rename File                 |
+| F5                  | Refresh                     |
+| Windows + Shift + S | Screenshot Tool             |
+
+
+
+---
+
+Section 2: Run Commands
+
+Press Windows + R and try these commands.
+
+| Command      | Opens                |
+| ------------ | -------------------- |
+| cmd          | Command Prompt       |
+| msconfig     | System Configuration |
+| taskmgr      | Task Manager         |
+| control      | Control Panel        |
+| appwiz.cpl   | Installed Programs   |
+| devmgmt.msc  | Device Manager       |
+| diskmgmt.msc | Disk Management      |
+| services.msc | Windows Services     |
+| ncpa.cpl     | Network Connections  |
+| calc         | Calculator           |
+| notepad      | Notepad              |
+| dxdiag       | DirectX Information  |
+| cleanmgr     | Disk Cleanup         |
+
+Activity:
+Students open 5 different tools using Run commands.
+
+---
+
+Section 3: Basic CMD Commands
+
+Open Command Prompt.
+
+| Command           | Purpose                      |
+| ----------------- | ---------------------------- |
+| hostname          | Shows PC Name                |
+| whoami            | Shows Current User           |
+| ipconfig          | Shows IP Address             |
+| ipconfig /all     | Detailed Network Information |
+| systeminfo        | Complete System Information  |
+| tasklist          | Running Processes            |
+| cls               | Clear Screen                 |
+| date              | Show Current Date            |
+| time              | Show Current Time            |
+| shutdown /s /t 60 | Shutdown after 60 Seconds    |
+| shutdown /a       | Cancel Shutdown              |
+| tree              | Display Folder Structure     |
+| dir               | Show Files and Folders       |
+
+Activity:
+Students execute each command and explain the output.
+
+Section 4: Cool CMD Tricks
+
+Matrix Effect
+
+Command:
+
+color 0A
+tree
+
+Creates a Matrix-like green screen effect.
+
+Create a Folder Impossible to Delete Normally
+
+Command:
+
+md con\
+rd /s /q \\?\C:\Users\Admin\Desktop\con
+rd /s /q "\\?\C:\Users\Admin\con"
+
+
+Open Multiple Websites Together
+
+Command:
+
+start chrome
+start notepad
+start calc
+
+Launches multiple applications at once.
+
+Check Battery Health
+
+Command:
+
+powercfg /batteryreport
+
+Generates battery report for laptops.
+
+
+
+Section 5: System Information Hacks
+
+Check RAM Size
+
+Command:
+
+wmic memorychip get capacity
+
+
+Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity
+Get-CimInstance Win32_PhysicalMemory |
+Select-Object @{Name="Capacity(GB)";Expression={[math]::Round($_.Capacity/1GB,2)}}
+Get-CimInstance Win32_PhysicalMemory |
+Select-Object BankLabel, Manufacturer, Capacity, Speed
+
+Check CPU Name
+
+Command:
+
+wmic cpu get name
+
+Get-CimInstance Win32_Processor | Select-Object Name
+Get-CimInstance Win32_Processor |
+Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed
+
+Check BIOS Version
+
+Command:
+
+wmic bios get smbiosbiosversion
+
+Get-CimInstance Win32_BIOS | Select-Object SMBIOSBIOSVersion
+(Get-CimInstance Win32_BIOS).SMBIOSBIOSVersion
+Get-CimInstance Win32_BIOS |
+Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate
+
+
+Check Serial Number
+
+Command:
+
+wmic bios get serialnumber
+
+Get-CimInstance Win32_BIOS | Select-Object SerialNumber
+(Get-CimInstance Win32_BIOS).SerialNumber
+Get-CimInstance Win32_SystemEnclosure | Select-Object SerialNumber
+
+
+Check Disk Information
+
+Command:
+
+wmic diskdrive get model,size
+
+Get-CimInstance Win32_DiskDrive | Select-Object Model, Size
+
+Get-CimInstance Win32_DiskDrive |
+Select-Object Model,
+@{Name="Size(GB)";Expression={[math]::Round($_.Size/1GB,2)}}
+
+Get-CimInstance Win32_DiskDrive |
+Select-Object Model, InterfaceType,
+@{Name="Size(GB)";Expression={[math]::Round($_.Size/1GB,2)}}
+
+Activity:
+Students identify specifications of their lab PC.
+
+---
+
+Section 6: Hidden Windows Tools
+
+| Command      | Tool                        |
+| ------------ | --------------------------- |
+| mrt          | Malware Removal Tool        |
+| charmap      | Character Map               |
+| osk          | On-Screen Keyboard          |
+| magnify      | Magnifier                   |
+| snippingtool | Screenshot Tool             |
+| msinfo32     | Detailed System Information |
+| perfmon      | Performance Monitor         |
+| resmon       | Resource Monitor            |
+
+Activity:
+Students explore one tool and explain its use.
+
+---
+
+Mini Challenge
+
+1. Computer Name 
+2. Current User
+3. RAM Size 
+4. CPU Model
+5. IP Address
+
+
+
+
+
+
+
+
+
+
+
+Ask students to find:
+
+| Information   | Command                      |
+| ------------- | ---------------------------- |
+| Computer Name | hostname                     |
+| Current User  | whoami                       |
+| RAM Size      | wmic memorychip get capacity |
+| CPU Model     | wmic cpu get name            |
+| IP Address    | ipconfig                     |
+
+
+
+====================================
+Day 2: Motherboard and CPU
+
+Theory (30 Minutes)
+
+Types of Motherboards
+
+Motherboards come in different sizes, known as form factors.
+
+| Type             | Size             | Common Use                        |
+| ---------------- | ---------------- | --------------------------------- |
+| ATX              | Standard Size    | Gaming and Desktop PCs            |
+| Micro-ATX (mATX) | Smaller than ATX | Budget and Compact PCs            |
+| Mini-ITX         | Very Compact     | Small Form Factor PCs             |
+| E-ATX            | Larger than ATX  | Workstations and High-End Systems |
+
+CPU Socket Compatibility
+
+A CPU must be compatible with the motherboard socket.
+
+| Socket Type    | Supported Processors                |
+| -------------- | ----------------------------------- |
+| Intel LGA 1700 | 12th, 13th, and 14th Gen Intel CPUs |
+| AMD AM4        | Ryzen 1000–5000 Series              |
+| AMD AM5        | Ryzen 7000 Series and Later         |
+
+Note: A processor cannot be installed in a motherboard with a different socket type.
+
+Functions of the CPU
+
+The CPU (Central Processing Unit) is the main processing unit of the computer.
+
+Main Functions:
+
+| Function               | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| Instruction Processing | Executes commands from software                 |
+| Calculations           | Performs arithmetic and logical operations      |
+| Data Management        | Controls data flow between components           |
+| System Control         | Handles tasks requested by the operating system |
+
+Important CPU Specifications
+
+| Specification | Meaning                                    |
+| ------------- | ------------------------------------------ |
+| Cores         | Individual processing units inside the CPU |
+| Threads       | Virtual processing paths                   |
+| Clock Speed   | Processing speed measured in GHz           |
+| Cache         | High-speed memory used by the CPU          |
+
+Functions of the Chipset
+
+The chipset manages communication between hardware components.
+
+| Connected Components |
+| -------------------- |
+| CPU                  |
+| RAM                  |
+| Storage Devices      |
+| Graphics Cards       |
+| USB Devices          |
+
+Examples of Chipsets
+
+| Intel Chipsets | AMD Chipsets |
+| -------------- | ------------ |
+| B760           | B650         |
+| Z790           | X670         |
+
+Benefits of High-End Chipsets
+
+| Feature              | Benefit                         |
+| -------------------- | ------------------------------- |
+| More PCIe Lanes      | Supports more expansion devices |
+| Overclocking Support | Better performance tuning       |
+| More USB Ports       | Additional connectivity         |
+| More Storage Options | Supports more drives            |
+
+Practical (30 Minutes)
+
+Activity 1: Identify Motherboard Slots
+
+| Component        | Purpose                        |
+| ---------------- | ------------------------------ |
+| CPU Socket       | Holds the processor            |
+| RAM (DIMM) Slots | Holds memory modules           |
+| PCIe x16 Slot    | Used for graphics cards        |
+| PCIe x1 Slot     | Used for Wi-Fi and sound cards |
+| M.2 Slot         | Used for NVMe SSDs             |
+| SATA Ports       | Used for HDDs and SATA SSDs    |
+
+Activity 2: Identify Rear I/O Ports
+
+| Port           | Function                                     |
+| -------------- | -------------------------------------------- |
+| USB Type-A     | Connects peripherals                         |
+| USB Type-C     | High-speed data and charging                 |
+| Ethernet (LAN) | Network connection                           |
+| Audio Jacks    | Sound input/output                           |
+| HDMI           | Video output                                 |
+| DisplayPort    | Video output                                 |
+| PS/2           | Keyboard or mouse connection (older systems) |
+
+Activity 3: Component Matching
+
+| Component    | Connects To   |
+| ------------ | ------------- |
+| CPU          | CPU Socket    |
+| RAM          | DIMM Slot     |
+| GPU          | PCIe x16 Slot |
+| NVMe SSD     | M.2 Slot      |
+| SATA SSD/HDD | SATA Port     |
+
+Quick Quiz
+
+| Question                                               | Answer                                           |
+| ------------------------------------------------------ | ------------------------------------------------ |
+| What is the primary function of the CPU?               | Execute instructions and process data            |
+| What is the role of the chipset?                       | Manage communication between hardware components |
+| Which slot is used for a graphics card?                | PCIe x16 Slot                                    |
+| What is the difference between ATX and Mini-ITX?       | Mini-ITX is much smaller than ATX                |
+| Can an AMD AM5 CPU be installed in an AM4 motherboard? | No, the sockets are different                    |
+
+Learning Outcome
+
+| Skills Gained                              |
+| ------------------------------------------ |
+| Understand the role of the CPU and chipset |
+| Identify motherboard form factors          |
+| Check CPU and motherboard compatibility    |
+| Recognize motherboard slots and ports      |
+
+
+
+
+
+
+
