@@ -1,0 +1,11 @@
+1.
+A desktop computer has the following issues:
+•	The computer powers ON but there is no display.
+•	It restarts automatically after a few minutes.
+•	The internet is not working even though the Ethernet cable is connected.
+Answer the following:
+1.	Write three possible causes of these problems.
+2.	Mention one troubleshooting step for each issue
+
+2.
+Computer works but some USB ports are working some are not
